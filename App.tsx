@@ -13,16 +13,19 @@ const App: React.FC = () => {
   useEffect(() => {
     const initialImages = IMAGE_URLS.map((src, index) => {
       // The images are w-40, which is 10rem or 160px.
-      // We allow them to spawn halfway off-screen for a more scattered effect.
-      const imageSize = 160;
-      const overlap = imageSize / 2;
+      // We want to ensure the entire image is visible.
+      const imageSize = 160; // Approximate size for calculation
+
+      // Calculate max positions to keep images fully in view.
+      const maxX = window.innerWidth - imageSize;
+      const maxY = window.innerHeight - imageSize;
 
       return {
         id: index + 1,
         src,
         position: {
-          x: Math.random() * (window.innerWidth + imageSize) - overlap,
-          y: Math.random() * (window.innerHeight + imageSize) - overlap,
+          x: Math.random() * (maxX > 0 ? maxX : 0),
+          y: Math.random() * (maxY > 0 ? maxY : 0),
         },
         zIndex: index + 1,
         rotation: Math.random() * 40 - 20,
