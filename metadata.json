@@ -1,0 +1,5 @@
+{
+  "name": "Detective's Desk",
+  "description": "An interactive detective's desk where you can investigate evidence by dragging, dropping, and examining images scattered on a wooden table.",
+  "requestFramePermissions": []
+}
